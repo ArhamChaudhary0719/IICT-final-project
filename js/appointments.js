@@ -227,13 +227,26 @@ function createAppointmentCard(appointment) {
     rescheduleLink.className = "action-link reschedule-link";
     rescheduleLink.textContent = "Reschedule";
 
-    const cancelLink = document.createElement("a");
-    cancelLink.href = "cancel-appointment.html?id=" + encodeURIComponent(appointment.id);
-    cancelLink.className = "action-link cancel-link";
-    cancelLink.textContent = "Cancel";
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "action-link cancel-link";
+    cancelBtn.style.cursor = "pointer";
+    cancelBtn.style.fontFamily = "inherit";
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.addEventListener("click", function () {
+      const confirmed = window.confirm(
+        "Cancel appointment " + appointment.id + " with " + appointment.doctorName + "?"
+      );
+      if (!confirmed) return;
+      appointment.status = "cancelled";
+      saveAppointments(loadAppointments().map(function (item) {
+        return item.id === appointment.id ? appointment : item;
+      }));
+      document.dispatchEvent(new CustomEvent("docease:appointments-updated"));
+    });
 
     actions.appendChild(rescheduleLink);
-    actions.appendChild(cancelLink);
+    actions.appendChild(cancelBtn);
   } else if (appointment.status === "completed") {
     const note = document.createElement("span");
     note.className = "status-note";
@@ -350,4 +363,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Initial render
   updateView();
+
+  document.addEventListener("docease:appointments-updated", function () {
+    allAppointments = loadAppointments();
+    updateView();
+  });
 });

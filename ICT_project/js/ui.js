@@ -266,7 +266,7 @@
           'Please sign in to access your patient portal.',
           'info'
         );
-        global.location.href = 'index.html';
+        global.location.href = 'login.html';
         return null;
       }
       return session;
@@ -346,7 +346,7 @@
             'You have safely signed out of your patient portal session.',
             'info'
           );
-          global.location.href = 'index.html';
+          global.location.href = 'login.html';
         });
       });
 

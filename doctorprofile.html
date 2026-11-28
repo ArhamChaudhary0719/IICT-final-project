@@ -7,39 +7,164 @@
   <meta name="description" content="DocEase Clinic Doctor Profile — view physician credentials, biography, consultation fees, availability, visit formats, and book an appointment.">
   <link rel="icon" type="image/jpeg" href="images/logo.jpg">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/navbar.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Header: Logo/Name (Left) | Home, Find Doctor, Doctor Profile (Center) | Phone No. (Right) -->
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a class="brand" href="index.html">
-        <img class="brand__logo" src="images/logo.jpg" alt="DocEase Clinic logo">
+  <header class="de-header">
+    <div class="de-nav-container">
+      <a class="de-brand" href="index.html">
+        <img class="de-brand__logo" src="images/logo.jpg" alt="DocEase Clinic logo">
         <span>
-          DocEase
-          <span class="brand__sub">Clinic</span>
+          <span class="de-brand__name">DocEase</span>
+          <span class="de-brand__sub">Clinic</span>
         </span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
-        Menu
-      </button>
-
-      <nav class="nav-center" aria-label="Primary navigation">
-        <ul class="nav-menu" id="navMenu">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="finddoctor.html">Find Doctor</a></li>
-          <li><a class="nav-link is-active" href="doctorprofile.html" aria-current="page">Doctor Profile</a></li>
+      <nav class="de-nav" aria-label="Primary navigation">
+        <ul class="de-nav-list">
+          <li class="de-nav-item">
+            <a class="de-nav-link" href="index.html">Home</a>
+          </li>
+          <li class="de-nav-item">
+            <a class="de-nav-link" href="services.html">Services</a>
+          </li>
+          <li class="de-nav-item">
+            <a class="de-nav-link" href="clinic-locations.html">Locations</a>
+          </li>
+          <li class="de-nav-item" data-de-dropdown>
+            <button class="de-dropdown-trigger is-active" type="button" data-de-dropdown-trigger aria-expanded="false" aria-controls="deDoctorsMenu">
+              <span>Doctors</span>
+              <svg class="de-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="de-dropdown-menu" id="deDoctorsMenu" data-de-dropdown-menu hidden>
+              <li>
+                <a class="de-dropdown-link" href="finddoctor.html">
+                  <span>Find a Doctor</span>
+                  <span class="de-dropdown-desc">Search specialists &amp; availability</span>
+                </a>
+              </li>
+              <li>
+                <a class="de-dropdown-link is-active" href="doctorprofile.html" aria-current="page">
+                  <span>Doctor Profile</span>
+                  <span class="de-dropdown-desc">Credentials, fees &amp; reviews</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="de-nav-item" data-de-dropdown>
+            <button class="de-dropdown-trigger" type="button" data-de-dropdown-trigger aria-expanded="false" aria-controls="deAppointmentsMenu">
+              <span>Appointments</span>
+              <svg class="de-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="de-dropdown-menu" id="deAppointmentsMenu" data-de-dropdown-menu hidden>
+              <li>
+                <a class="de-dropdown-link" href="book-appointment.html">
+                  <span>Book Appointment</span>
+                  <span class="de-dropdown-desc">Schedule a new clinic or video visit</span>
+                </a>
+              </li>
+              <li>
+                <a class="de-dropdown-link" href="pages/my-appointments.html">
+                  <span>My Appointments</span>
+                  <span class="de-dropdown-desc">View &amp; manage upcoming visits</span>
+                </a>
+              </li>
+              <li>
+                <a class="de-dropdown-link" href="pages/reschedule-appointment.html">
+                  <span>Reschedule Visit</span>
+                  <span class="de-dropdown-desc">Change date or time slot</span>
+                </a>
+              </li>
+              <li>
+                <a class="de-dropdown-link" href="booking-confirmation.html">
+                  <span>Booking Confirmation</span>
+                  <span class="de-dropdown-desc">View latest confirmation summary</span>
+                </a>
+              </li>
+            </ul>
+          </li>
         </ul>
       </nav>
 
-      <a class="nav-phone" href="tel:+15552348900" aria-label="Call clinic phone number">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-        (555) 234-8900
-      </a>
+      <div class="de-header-actions">
+        <div class="de-portal-wrap" data-de-dropdown>
+          <button class="de-portal-btn" type="button" data-de-dropdown-trigger aria-expanded="false" aria-controls="dePortalMenu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Patient Portal</span>
+            <svg class="de-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="de-dropdown-menu de-dropdown-menu--right" id="dePortalMenu" data-de-dropdown-menu hidden>
+            <li>
+              <a class="de-dropdown-link" href="ICT_project/login.html">
+                <span>Portal Login / Sign Up</span>
+                <span class="de-dropdown-desc">Access your patient account</span>
+              </a>
+            </li>
+            <li>
+              <a class="de-dropdown-link" href="ICT_project/dashboard.html">
+                <span>Patient Dashboard</span>
+                <span class="de-dropdown-desc">Health overview &amp; activity</span>
+              </a>
+            </li>
+            <li>
+              <a class="de-dropdown-link" href="ICT_project/profile.html">
+                <span>My Profile</span>
+                <span class="de-dropdown-desc">Personal &amp; contact settings</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a class="de-phone-btn" href="tel:+15552348900" aria-label="Call clinic phone number (555) 234-8900">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span class="de-phone-text">(555) 234-8900</span>
+        </a>
+
+        <button class="de-menu-toggle" id="deNavToggle" type="button" aria-expanded="false" aria-controls="deMobileDrawer" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="de-mobile-drawer" id="deMobileDrawer" hidden aria-label="Mobile navigation">
+      <ul class="de-mobile-list">
+        <li><a class="de-mobile-link" href="index.html">Home</a></li>
+        <li><a class="de-mobile-link" href="services.html">Services &amp; Specialties</a></li>
+        <li><a class="de-mobile-link" href="clinic-locations.html">Clinic Locations</a></li>
+        <li class="de-mobile-group-label">Doctors</li>
+        <li><a class="de-mobile-link" href="finddoctor.html">Find a Doctor</a></li>
+        <li><a class="de-mobile-link is-active" href="doctorprofile.html" aria-current="page">Doctor Profile</a></li>
+        <li class="de-mobile-group-label">Appointments</li>
+        <li><a class="de-mobile-link" href="book-appointment.html">Book Appointment</a></li>
+        <li><a class="de-mobile-link" href="pages/my-appointments.html">My Appointments</a></li>
+        <li><a class="de-mobile-link" href="pages/reschedule-appointment.html">Reschedule Visit</a></li>
+        <li><a class="de-mobile-link" href="booking-confirmation.html">Booking Confirmation</a></li>
+        <li class="de-mobile-group-label">Patient Portal</li>
+        <li><a class="de-mobile-link" href="ICT_project/login.html">Portal Login / Sign Up</a></li>
+        <li><a class="de-mobile-link" href="ICT_project/dashboard.html">Patient Dashboard</a></li>
+        <li><a class="de-mobile-link" href="ICT_project/profile.html">My Profile</a></li>
+      </ul>
+      <div class="de-mobile-actions">
+        <a class="de-phone-btn" href="tel:+15552348900">(555) 234-8900</a>
+      </div>
     </div>
   </header>
 
@@ -270,10 +395,15 @@
 
         <div>
           <h3 class="footer-heading">Pages</h3>
-          <ul class="footer-lines">
+          <ul class="footer-lines de-footer-links--grid">
             <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="clinic-locations.html">Locations</a></li>
             <li><a href="finddoctor.html">Find Doctor</a></li>
             <li><a href="doctorprofile.html">Doctor Profile</a></li>
+            <li><a href="book-appointment.html">Book Appointment</a></li>
+            <li><a href="pages/my-appointments.html">My Appointments</a></li>
+            <li><a href="ICT_project/login.html">Patient Portal</a></li>
           </ul>
         </div>
 
@@ -296,5 +426,6 @@
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
 </body>
 </html>

@@ -146,7 +146,7 @@
 
     // Update Action Buttons
     if (viewDetailsBtn) {
-      viewDetailsBtn.href = `appointment-details.html?id=${encodeURIComponent(appointment.id)}`;
+      viewDetailsBtn.href = `pages/my-appointments.html?id=${encodeURIComponent(appointment.id)}`;
     }
 
     if (bookAnotherBtn) {

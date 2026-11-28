@@ -4,12 +4,12 @@
    ========================================================================== */
 
 :root {
-  /* Brand & Primary Palette */
-  --color-primary: #0f3d4c;         /* Deep Navy-Teal */
-  --color-primary-hover: #0a2b36;   /* Darker Navy-Teal for hover/active */
-  --color-primary-soft: #e9f2f5;    /* Subtle tinted surface */
-  --color-accent: #1a6b7c;          /* Calm Teal for links & focus */
-  --color-accent-hover: #145563;
+  /* Brand & Primary Palette — Aligned with DocEase Clinic Navy & Sage */
+  --color-primary: #162d50;         /* DocEase Navy */
+  --color-primary-hover: #0f203b;   /* Darker Navy for hover/active */
+  --color-primary-soft: #e7f0e9;    /* Soft Sage-tinted surface */
+  --color-accent: #486950;          /* DocEase Sage Dark for links & focus */
+  --color-accent-hover: #5f8567;    /* DocEase Sage */
 
   /* Semantic States (WCAG AA checked against surfaces) */
   --color-success-bg: #e7f4ee;      /* Soft Mint */
@@ -29,15 +29,15 @@
   --color-error-text: #a91e1e;
 
   /* Neutrals */
-  --color-bg: #f6f8f9;              /* Page canvas */
+  --color-bg: #f4f8f5;              /* DocEase Sage Tint canvas */
   --color-surface: #ffffff;         /* Cards & inputs */
-  --color-surface-muted: #f0f4f6;   /* Subtle nested containers */
-  --color-border: #d8e1e6;          /* Card & divider borders */
-  --color-border-strong: #b6c5cd;   /* Input borders */
+  --color-surface-muted: #e7f0e9;   /* Soft Sage nested containers */
+  --color-border: #cedbd1;          /* DocEase Sage-tinted border */
+  --color-border-strong: #b0c2b4;   /* Input borders */
 
-  --color-text: #13262f;            /* Primary copy */
-  --color-text-secondary: #415761;  /* Subtitles & labels */
-  --color-text-muted: #546a74;      /* Captions & timestamps (>= 4.5:1 on white) */
+  --color-text: #152238;            /* Primary copy */
+  --color-text-secondary: #3f5268;  /* Subtitles & labels */
+  --color-text-muted: #526277;      /* Captions & timestamps (>= 4.5:1 on white) */
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,

@@ -7,6 +7,62 @@
 (function (global) {
   'use strict';
 
+  /* ------------------------------------------------------------------------
+     Storage with fallback
+     Some browsers give every file:// page its own localStorage (or block it),
+     so the login session was invisible to dashboard/profile and they bounced
+     back to login. This wrapper uses localStorage AND mirrors data into
+     window.name, which survives page-to-page navigation in the same tab.
+     ------------------------------------------------------------------------ */
+  var NAME_PREFIX = 'HCSTORE::';
+
+  function readNameStore() {
+    try {
+      if (global.name && global.name.indexOf(NAME_PREFIX) === 0) {
+        return JSON.parse(global.name.slice(NAME_PREFIX.length)) || {};
+      }
+    } catch (e) {}
+    return {};
+  }
+
+  function writeNameStore(obj) {
+    try {
+      if (!global.name || global.name.indexOf(NAME_PREFIX) === 0) {
+        global.name = NAME_PREFIX + JSON.stringify(obj);
+      }
+    } catch (e) {}
+  }
+
+  var safeStore = {
+    getItem: function (key) {
+      var value = null;
+      try {
+        value = global.localStorage.getItem(key);
+      } catch (e) {}
+      if (value === null || value === undefined) {
+        var mirror = readNameStore();
+        value = Object.prototype.hasOwnProperty.call(mirror, key) ? mirror[key] : null;
+      }
+      return value;
+    },
+    setItem: function (key, value) {
+      try {
+        global.localStorage.setItem(key, value);
+      } catch (e) {}
+      var mirror = readNameStore();
+      mirror[key] = String(value);
+      writeNameStore(mirror);
+    },
+    removeItem: function (key) {
+      try {
+        global.localStorage.removeItem(key);
+      } catch (e) {}
+      var mirror = readNameStore();
+      delete mirror[key];
+      writeNameStore(mirror);
+    }
+  };
+
   var STORAGE_KEYS = {
     USERS: 'hc_prototype_users_v2',
     SESSION: 'hc_prototype_session_v2',
@@ -113,7 +169,7 @@
   }
 
   function readUsers() {
-    var users = safeParse(global.localStorage.getItem(STORAGE_KEYS.USERS), null);
+    var users = safeParse(safeStore.getItem(STORAGE_KEYS.USERS), null);
     if (!Array.isArray(users) || users.length === 0) {
       users = [createDemoUser()];
       writeUsers(users);
@@ -122,7 +178,7 @@
   }
 
   function writeUsers(users) {
-    global.localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    safeStore.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
   }
 
   function generatePatientId() {
@@ -153,7 +209,7 @@
 
   function getSession() {
     ensureSeeded();
-    var session = safeParse(global.localStorage.getItem(STORAGE_KEYS.SESSION), null);
+    var session = safeParse(safeStore.getItem(STORAGE_KEYS.SESSION), null);
     if (!session || !session.email) return null;
     return session;
   }
@@ -179,7 +235,7 @@
         var updated = mutator(clone(users[i]));
         users[i] = updated;
         writeUsers(users);
-        global.localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sanitizeSessionUser(updated)));
+        safeStore.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sanitizeSessionUser(updated)));
         return clone(updated);
       }
     }
@@ -239,8 +295,8 @@
 
     users.push(newUser);
     writeUsers(users);
-    global.localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sanitizeSessionUser(newUser)));
-    global.localStorage.setItem(STORAGE_KEYS.REMEMBER_EMAIL, normalizedEmail);
+    safeStore.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sanitizeSessionUser(newUser)));
+    safeStore.setItem(STORAGE_KEYS.REMEMBER_EMAIL, normalizedEmail);
 
     return { ok: true, user: sanitizeSessionUser(newUser) };
   }
@@ -277,12 +333,12 @@
     matched.activity = matched.activity.slice(0, 15);
 
     writeUsers(users);
-    global.localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sanitizeSessionUser(matched)));
+    safeStore.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sanitizeSessionUser(matched)));
 
     if (rememberMe) {
-      global.localStorage.setItem(STORAGE_KEYS.REMEMBER_EMAIL, normalizedEmail);
+      safeStore.setItem(STORAGE_KEYS.REMEMBER_EMAIL, normalizedEmail);
     } else {
-      global.localStorage.removeItem(STORAGE_KEYS.REMEMBER_EMAIL);
+      safeStore.removeItem(STORAGE_KEYS.REMEMBER_EMAIL);
     }
 
     return { ok: true, user: sanitizeSessionUser(matched) };
@@ -294,11 +350,11 @@
   }
 
   function logout() {
-    global.localStorage.removeItem(STORAGE_KEYS.SESSION);
+    safeStore.removeItem(STORAGE_KEYS.SESSION);
   }
 
   function getRememberedEmail() {
-    return global.localStorage.getItem(STORAGE_KEYS.REMEMBER_EMAIL) || '';
+    return safeStore.getItem(STORAGE_KEYS.REMEMBER_EMAIL) || '';
   }
 
   function updateProfile(updates) {
@@ -346,7 +402,7 @@
     }
 
     if (getRememberedEmail()) {
-      global.localStorage.setItem(STORAGE_KEYS.REMEMBER_EMAIL, updated.email);
+      safeStore.setItem(STORAGE_KEYS.REMEMBER_EMAIL, updated.email);
     }
 
     return { ok: true, user: sanitizeSessionUser(updated) };
@@ -467,16 +523,16 @@
   }
 
   function setFlash(title, message, tone) {
-    global.localStorage.setItem(
+    safeStore.setItem(
       STORAGE_KEYS.FLASH,
       JSON.stringify({ title: title, message: message, tone: tone || 'success' })
     );
   }
 
   function consumeFlash() {
-    var flash = safeParse(global.localStorage.getItem(STORAGE_KEYS.FLASH), null);
+    var flash = safeParse(safeStore.getItem(STORAGE_KEYS.FLASH), null);
     if (flash) {
-      global.localStorage.removeItem(STORAGE_KEYS.FLASH);
+      safeStore.removeItem(STORAGE_KEYS.FLASH);
     }
     return flash;
   }

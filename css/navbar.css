@@ -1,0 +1,402 @@
+/* ==========================================================================
+   DocEase Clinic — Unified Site Navigation Bar
+   Matches DocEase Navy Blue (#162d50) & Sage Green (#5f8567) Color Scheme
+   ========================================================================== */
+
+:root {
+  --de-navy: #162d50;
+  --de-navy-dark: #0f203b;
+  --de-navy-soft: #e8eef6;
+  --de-sage: #5f8567;
+  --de-sage-dark: #486950;
+  --de-sage-light: #e7f0e9;
+  --de-sage-tint: #f4f8f5;
+  --de-surface: #ffffff;
+  --de-text: #152238;
+  --de-text-muted: #526277;
+  --de-border: #cedbd1;
+}
+
+.de-header {
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  background-color: var(--de-surface);
+  border-top: 3px solid var(--de-sage);
+  border-bottom: 2px solid var(--de-border);
+  box-shadow: 0 2px 10px rgba(22, 45, 80, 0.07);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+.de-header *,
+.de-header *::before,
+.de-header *::after {
+  box-sizing: border-box;
+}
+
+.de-header a {
+  text-decoration: none;
+}
+
+.de-nav-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 74px;
+}
+
+/* Brand */
+.de-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--de-navy);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  flex-shrink: 0;
+}
+
+.de-brand:hover {
+  color: var(--de-navy-dark);
+}
+
+.de-brand__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1.5px solid var(--de-border);
+  flex-shrink: 0;
+  display: block;
+}
+
+.de-brand__name {
+  display: block;
+  color: var(--de-navy);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.de-brand__sub {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--de-sage-dark);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Center Navigation */
+.de-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.de-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.de-nav-item {
+  position: relative;
+}
+
+.de-nav-link,
+.de-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.48rem 0.72rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--de-text);
+  background: transparent;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.25;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.de-nav-link:hover,
+.de-dropdown-trigger:hover,
+.de-nav-item.is-open > .de-dropdown-trigger {
+  background-color: var(--de-sage-light);
+  color: var(--de-navy);
+}
+
+.de-nav-link.is-active,
+.de-dropdown-trigger.is-active {
+  background-color: var(--de-navy-soft);
+  color: var(--de-navy);
+  border-color: var(--de-border);
+  box-shadow: inset 0 -2px 0 var(--de-sage);
+}
+
+.de-chevron {
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.de-nav-item.is-open .de-chevron,
+.de-portal-wrap.is-open .de-chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Panel */
+.de-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  min-width: 235px;
+  padding: 0.45rem;
+  background-color: var(--de-surface);
+  border: 1.5px solid var(--de-border);
+  border-top: 3px solid var(--de-navy);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(22, 45, 80, 0.14);
+  list-style: none;
+  margin: 0;
+  z-index: 980;
+}
+
+.de-dropdown-menu--right {
+  left: auto;
+  right: 0;
+}
+
+.de-dropdown-menu[hidden] {
+  display: none;
+}
+
+.de-dropdown-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  color: var(--de-navy);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.de-dropdown-link:hover {
+  background-color: var(--de-sage-light);
+  color: var(--de-navy-dark);
+}
+
+.de-dropdown-link.is-active {
+  background-color: var(--de-sage-light);
+  color: var(--de-navy);
+  border-left: 3px solid var(--de-sage-dark);
+}
+
+.de-dropdown-desc {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--de-text-muted);
+}
+
+/* Right Action Cluster */
+.de-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.de-portal-wrap {
+  position: relative;
+}
+
+.de-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.88rem;
+  border-radius: 999px;
+  background-color: var(--de-sage-light);
+  border: 1.5px solid var(--de-sage);
+  color: var(--de-navy);
+  font-size: 0.87rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.de-portal-btn:hover,
+.de-portal-wrap.is-open .de-portal-btn,
+.de-portal-btn.is-active {
+  background-color: var(--de-sage-dark);
+  border-color: var(--de-sage-dark);
+  color: #ffffff;
+}
+
+.de-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--de-navy);
+  border: 1.5px solid var(--de-navy);
+  color: #ffffff;
+  font-size: 0.87rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.de-phone-btn:hover {
+  background-color: var(--de-sage-dark);
+  border-color: var(--de-sage-dark);
+  color: #ffffff;
+}
+
+/* Authenticated user chip inside navbar on Portal pages */
+.de-header .profile-menu {
+  position: relative;
+}
+
+.de-header .profile-trigger {
+  background-color: var(--de-sage-tint);
+  border: 1.5px solid var(--de-border);
+}
+
+/* Mobile Toggle Button */
+.de-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.78rem;
+  border-radius: 8px;
+  background-color: var(--de-sage-light);
+  border: 1.5px solid var(--de-border);
+  color: var(--de-navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.de-menu-toggle:hover {
+  background-color: var(--de-navy-soft);
+  border-color: var(--de-navy);
+}
+
+/* Mobile Drawer */
+.de-mobile-drawer {
+  display: none;
+  background-color: var(--de-surface);
+  border-top: 1px solid var(--de-border);
+  padding: 0.85rem 1.25rem 1.15rem;
+  box-shadow: 0 12px 24px rgba(22, 45, 80, 0.1);
+}
+
+.de-mobile-drawer.is-open {
+  display: block;
+}
+
+.de-mobile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.de-mobile-group-label {
+  padding: 0.65rem 0.5rem 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--de-sage-dark);
+}
+
+.de-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  color: var(--de-navy);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.de-mobile-link:hover {
+  background-color: var(--de-sage-light);
+  color: var(--de-navy-dark);
+}
+
+.de-mobile-link.is-active {
+  background-color: var(--de-navy);
+  color: #ffffff;
+}
+
+.de-mobile-actions {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--de-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* Focus outlines inside navbar */
+.de-header a:focus-visible,
+.de-header button:focus-visible {
+  outline: 3px solid var(--de-sage);
+  outline-offset: 2px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .de-nav-link,
+  .de-dropdown-trigger {
+    padding: 0.45rem 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .de-phone-text {
+    display: none;
+  }
+
+  .de-phone-btn {
+    padding: 0.5rem 0.62rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .de-nav,
+  .de-portal-wrap,
+  .de-header-actions > .de-phone-btn {
+    display: none;
+  }
+
+  .de-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+.de-footer-links--grid {
+  grid-template-columns: repeat(2, minmax(130px, 1fr));
+  gap: 0.5rem 1.25rem;
+}

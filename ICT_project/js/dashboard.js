@@ -513,12 +513,18 @@
     document.getElementById('action-book-appointment').addEventListener('click', openBookAppointmentModal);
     document.getElementById('action-view-appointments').addEventListener('click', openAllAppointmentsModal);
     document.getElementById('view-all-link').addEventListener('click', openAllAppointmentsModal);
-    document.getElementById('nav-appointments-btn').addEventListener('click', openAllAppointmentsModal);
-    document.getElementById('mobile-appointments-btn').addEventListener('click', function () {
-      var drawer = document.getElementById('mobile-drawer');
-      if (drawer) drawer.classList.remove('is-open');
-      openAllAppointmentsModal();
-    });
+    var navAptBtn = document.getElementById('nav-appointments-btn');
+    if (navAptBtn) {
+      navAptBtn.addEventListener('click', openAllAppointmentsModal);
+    }
+    var mobileAptBtn = document.getElementById('mobile-appointments-btn');
+    if (mobileAptBtn) {
+      mobileAptBtn.addEventListener('click', function () {
+        var drawer = document.getElementById('mobile-drawer');
+        if (drawer) drawer.classList.remove('is-open');
+        openAllAppointmentsModal();
+      });
+    }
     document.getElementById('action-contact-support').addEventListener('click', openContactSupportModal);
 
     if (window.location.hash === '#appointments') {
