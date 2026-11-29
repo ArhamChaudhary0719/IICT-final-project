@@ -846,6 +846,370 @@
 }
 
 /* --------------------------------------------------------------------------
+   Page 3: Appointment Details Layout (Matches Hand-Drawn Prototype)
+   -------------------------------------------------------------------------- */
+.details-page-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-sage-dark);
+  background: var(--color-sage-light);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.5rem;
+}
+
+.details-card-container {
+  max-width: 760px;
+  margin: 1.5rem auto 3.5rem;
+}
+
+.appointment-details-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+/* Card Header: Reference Number on Left, Status Badge on Right */
+.details-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.details-reference-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.details-reference-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.details-reference-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.01em;
+}
+
+.details-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  transition: all 0.2s ease;
+}
+
+.details-status-badge--confirmed {
+  background: var(--color-sage-light);
+  color: var(--color-sage-dark);
+  border: 1.5px solid var(--color-sage);
+}
+
+.details-status-badge--cancelled {
+  background: #fde8e8;
+  color: #c81e1e;
+  border: 1.5px solid #f8b4b4;
+}
+
+.details-card-divider {
+  height: 2px;
+  background: var(--color-sage-light);
+  border: none;
+  margin: 1.25rem 0 1.5rem;
+}
+
+/* Two-Column Label-Value Layout */
+.details-grid-table {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.details-grid-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px dashed var(--color-border);
+  align-items: baseline;
+}
+
+.details-grid-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.details-grid-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.details-grid-value {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin: 0;
+  line-height: 1.55;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Legacy / Stacked info rows fallback */
+.details-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.details-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.details-info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.details-info-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.details-info-value {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  word-break: break-word;
+}
+
+.details-info-sub {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  font-weight: normal;
+  margin-top: 0.15rem;
+}
+
+/* Two Action Buttons at Bottom of Card */
+.details-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--color-sage-light);
+}
+
+.btn-cancel-appt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 1.65rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: #c81e1e;
+  border: 2px solid #e02424;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel-appt:hover:not(:disabled) {
+  background: #fde8e8;
+  color: #9b1c1c;
+  border-color: #c81e1e;
+  transform: translateY(-1px);
+}
+
+.btn-cancel-appt:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #d1d5db;
+  color: #9ca3af;
+  background: #f3f4f6;
+  transform: none;
+}
+
+.btn-back-to-booking {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 1.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy);
+  color: #ffffff;
+  border: 2px solid var(--color-navy);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(22, 45, 80, 0.15);
+}
+
+.btn-back-to-booking:hover {
+  background: var(--color-sage-dark);
+  border-color: var(--color-sage-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Cancellation Confirmation Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 32, 59, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  backdrop-filter: blur(3px);
+}
+
+.modal-overlay.is-open {
+  display: flex;
+}
+
+.modal-dialog-box {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  max-width: 460px;
+  width: 100%;
+  padding: 2rem;
+  box-shadow: 0 16px 36px rgba(15, 32, 59, 0.25);
+  text-align: center;
+}
+
+.modal-dialog-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fde8e8;
+  color: #c81e1e;
+  font-size: 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.modal-dialog-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin: 0 0 0.5rem;
+}
+
+.modal-dialog-text {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+
+.modal-dialog-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-modal-cancel {
+  background: #c81e1e;
+  color: #ffffff;
+  border: 2px solid #c81e1e;
+  font-weight: 700;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-modal-cancel:hover {
+  background: #9b1c1c;
+  border-color: #9b1c1c;
+}
+
+.btn-modal-keep {
+  background: #ffffff;
+  color: var(--color-navy);
+  border: 1.5px solid var(--color-border);
+  font-weight: 700;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-modal-keep:hover {
+  background: var(--color-sage-light);
+  border-color: var(--color-sage);
+}
+
+/* Inline Cancellation Banner */
+.cancellation-banner {
+  background: #fde8e8;
+  border: 1.5px solid #f8b4b4;
+  border-left: 4px solid #c81e1e;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: none;
+}
+
+.cancellation-banner.is-visible {
+  display: block;
+}
+
+.cancellation-banner-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #9b1c1c;
+  margin: 0 0 0.25rem;
+}
+
+.cancellation-banner-text {
+  font-size: 0.88rem;
+  color: #771d1d;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
    Responsive Rules
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
@@ -886,5 +1250,49 @@
 
   .booking-section {
     padding: 1.25rem;
+  }
+
+  .appointment-details-card {
+    padding: 1.25rem;
+  }
+
+  .details-card-actions {
+    flex-direction: column-reverse;
+    gap: 0.85rem;
+  }
+
+  .btn-cancel-appt,
+  .btn-back-to-booking {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .details-grid-row {
+    grid-template-columns: 140px 1fr;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+  }
+
+  .details-grid-label {
+    white-space: normal;
+    font-size: 0.88rem;
+  }
+
+  .details-grid-value {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .details-grid-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.75rem 0;
+  }
+
+  .details-grid-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 }

@@ -149,6 +149,11 @@
       viewDetailsBtn.href = `appointment-details.html?id=${encodeURIComponent(appointment.id)}`;
     }
 
+    const step3NavBtn = document.getElementById("step3NavBtn");
+    if (step3NavBtn) {
+      step3NavBtn.href = `appointment-details.html?id=${encodeURIComponent(appointment.id)}`;
+    }
+
     if (bookAnotherBtn) {
       bookAnotherBtn.href = "book-appointment.html";
     }
