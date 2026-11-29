@@ -12,7 +12,7 @@ DocEase Clinic: A modern health & clinic management portal making healthcare app
 ## Links
 
 * **Live Website:** [https://arhamchaudhary0719.github.io/IICT-final-project/](https://arhamchaudhary0719.github.io/IICT-final-project/)
-* **Google Form (Usability Testing):** https://forms.gle/your-google-form-link
+* **Google Form (Usability Testing):** https://docs.google.com/forms/d/e/1FAIpQLScLGITUe80Tz6lCJ-6YjM5YY7ds4cGaxBey914Lu1TyFXskuw/viewform?usp=header
 * **Feedback & Prototype Report:** [`docs/Prototype_and_Feedback_Report.pdf`](./docs/Prototype_and_Feedback_Report.pdf)
 
 ## Feature Table
