@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocEase Clinic | Help &amp; FAQs</title>
+  <meta name="description" content="Frequently asked questions and help for DocEase Clinic patients. Book an intro call or contact our support team.">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+  <link rel="stylesheet" href="css/help-faq.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Shared DocEase Navbar ===== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="images/logo.jpg" alt="DocEase Clinic logo">
+        <span>
+          DocEase
+          <span class="brand__sub">Clinic</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button"
+              aria-expanded="false" aria-controls="navMenu"
+              aria-label="Toggle navigation menu">
+        Menu
+      </button>
+
+      <nav class="nav-center" aria-label="Primary navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="services.html">Services &amp; Specialties</a></li>
+          <li><a class="nav-link" href="clinic-locations.html">Clinic Locations</a></li>
+          <li><a class="nav-link" href="finddoctor.html">Find Doctor</a></li>
+          <li><a class="nav-link" href="doctorprofile.html">Doctor Profile</a></li>
+          <li><a class="nav-link is-active" href="help-faq.html" aria-current="page">Help &amp; FAQs</a></li>
+        </ul>
+      </nav>
+
+      <a class="nav-phone" href="tel:+15552348900" aria-label="Call clinic phone number">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        (555) 234-8900
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===== Page Banner — NAVY BLUE background ===== -->
+    <div class="page-banner">
+      <div class="container">
+        <h1 class="page-banner__title">FAQ&rsquo;s &amp; Help</h1>
+      </div>
+    </div>
+
+    <!-- ===== Main Body: Left (Book a Call) + Right (FAQs) ===== -->
+    <section class="faq-body" aria-label="Help and FAQs content">
+      <div class="container faq-layout">
+
+        <!-- LEFT: Book an Intro Call card -->
+        <aside class="call-card">
+          <h2 class="call-card__title">Book an Intro Call.</h2>
+          <p class="call-card__desc">
+            We are committed to delivering high quality assistance.
+          </p>
+          <button class="call-card__btn" id="bookCallBtn" type="button">
+            Book a Call &rarr;
+          </button>
+        </aside>
+
+        <!-- RIGHT: FAQ list + Contact Us -->
+        <div class="faq-col">
+          <h2 class="faq-col__heading">Frequently Asked Questions</h2>
+
+          <ol class="faq-list" id="faqList">
+
+            <li class="faq-item">
+              <button class="faq-item__trigger" type="button" aria-expanded="false">
+                <span>How often should I have a health check-up?</span>
+                <svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-item__panel" hidden>
+                <p>Adults with no major health concerns should aim for a general check-up at least once a year. Those managing chronic conditions may need visits every three to six months. Your DocEase physician will advise the right schedule for your personal health profile.</p>
+              </div>
+            </li>
+
+            <li class="faq-item">
+              <button class="faq-item__trigger" type="button" aria-expanded="false">
+                <span>What should I bring to my appointment?</span>
+                <svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-item__panel" hidden>
+                <p>Please bring a valid photo ID, your insurance card if applicable, a list of current medications, and any relevant prior test results or referral letters. Arriving 10 minutes early helps us process your paperwork without delaying your consultation.</p>
+              </div>
+            </li>
+
+            <li class="faq-item">
+              <button class="faq-item__trigger" type="button" aria-expanded="false">
+                <span>Is emergency care available at your facility?</span>
+                <svg class="faq-item__chevron" width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-item__panel" hidden>
+                <p>DocEase operates outpatient and walk-in clinics, not emergency departments. For life-threatening emergencies please call 911 or go to your nearest hospital emergency room. For urgent non-life-threatening needs, our walk-in service accepts patients during clinic hours.</p>
+              </div>
+            </li>
+
+          </ol>
+
+          <!-- Contact Us button -->
+          <div class="faq-contact-row">
+            <a class="contact-us-btn" href="mailto:care@doceaseclinic.example">
+              Contact us &rarr;
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Book a Call Modal (3 sequential states) =====
+       State 1 — Booking form   (opens immediately on button click)
+       State 2 — Submitting     (spinner shown while processing)
+       State 3 — Confirmed      (success message shown)
+  ============================================================ -->
+  <div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true"
+       aria-labelledby="callModalTitle" hidden>
+    <div class="modal-dialog">
+
+      <!-- STATE 1: Booking form — shown immediately when user clicks "Book a Call" -->
+      <div id="callState1">
+        <div class="modal-header">
+          <div>
+            <p class="modal-eyebrow">DocEase Support</p>
+            <h2 class="modal-title" id="callModalTitle">Book an Intro Call</h2>
+          </div>
+          <button class="modal-close" id="closeCallBtn" type="button" aria-label="Close modal">
+            &times;
+          </button>
+        </div>
+
+        <form class="modal-form" id="callBookingForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="callName">Full Name</label>
+              <input id="callName" type="text" placeholder="Your full name" required autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label for="callEmail">Email</label>
+              <input id="callEmail" type="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="callPhone">Phone Number</label>
+            <input id="callPhone" type="tel" placeholder="(555) 000-0000" required autocomplete="tel">
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="callDate">Preferred Date</label>
+              <input id="callDate" type="date" required>
+            </div>
+            <div class="form-field">
+              <label for="callTime">Preferred Time</label>
+              <select id="callTime" required>
+                <option value="">Select time…</option>
+                <option value="09:00 AM">09:00 AM</option>
+                <option value="10:30 AM">10:30 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="02:30 PM">02:30 PM</option>
+                <option value="04:30 PM">04:30 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="callMessage">Message <span class="form-optional">(optional)</span></label>
+            <textarea id="callMessage" rows="3" placeholder="Briefly describe your question…"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button class="modal-secondary-btn" type="button" id="cancelCallBtn">Cancel</button>
+            <button class="modal-primary-btn" type="submit">Submit Request</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STATE 2: Submitting / Loading spinner -->
+      <div id="callState2" hidden>
+        <div class="modal-loading">
+          <div class="spinner" role="status" aria-label="Submitting your request…"></div>
+          <p>Submitting your request&hellip;</p>
+        </div>
+      </div>
+
+      <!-- STATE 3: Confirmed -->
+      <div id="callState3" hidden>
+        <div class="modal-header">
+          <div>
+            <p class="modal-eyebrow">DocEase Support</p>
+            <h2 class="modal-title">Request Confirmed</h2>
+          </div>
+          <button class="modal-close" id="closeConfirmBtn" type="button" aria-label="Close modal">
+            &times;
+          </button>
+        </div>
+        <div class="modal-confirmation">
+          <div class="confirm-badge" aria-hidden="true">&#10003;</div>
+          <h3>Your Intro Call has been requested.</h3>
+          <p>We&rsquo;ll contact you shortly.</p>
+          <div class="confirm-details" id="confirmDetails" aria-live="polite"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-primary-btn" id="callDoneBtn" type="button">Done</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== Shared Navy-Blue Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img class="footer-brand__logo" src="images/logo.jpg" alt="DocEase Clinic logo">
+            <span>DocEase Clinic</span>
+          </div>
+          <p class="footer-tagline">
+            Patient-first primary and specialty healthcare built around your family.
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Pages</h3>
+          <ul class="footer-lines">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services &amp; Specialties</a></li>
+            <li><a href="clinic-locations.html">Clinic Locations</a></li>
+            <li><a href="finddoctor.html">Find Doctor</a></li>
+            <li><a href="doctorprofile.html">Doctor Profile</a></li>
+            <li><a href="help-faq.html">Help &amp; FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Clinic Info</h3>
+          <ul class="footer-lines">
+            <li>420 Wellness Avenue, Suite 200</li>
+            <li>Phone: (555) 234-8900</li>
+            <li>Email: care@doceaseclinic.example</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> DocEase Clinic.</span>
+        <span>Mon&ndash;Sat 8:00 AM &ndash; 8:00 PM | Sun 9:00 AM &ndash; 3:00 PM</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/help-faq.js"></script>
+</body>
+</html>
